@@ -60,6 +60,45 @@ const projects = [
   }
 ]
 
+const miniProjects = [
+  {
+    title: 'Gym Website',
+    type: 'HTML/CSS landing page',
+    liveUrl: 'https://snehakalluru.github.io/Gym-website/',
+    githubUrl: 'https://github.com/snehakalluru/Gym-website'
+  },
+  {
+    title: 'Ecommerce Cart',
+    type: 'Responsive shop interface',
+    liveUrl: 'https://snehakalluru.github.io/kalluru-ecommerce-cart/',
+    githubUrl: 'https://github.com/snehakalluru/kalluru-ecommerce-cart'
+  },
+  {
+    title: 'Portfolio',
+    type: 'Personal portfolio site',
+    liveUrl: 'https://portfolio-lime-iota-20.vercel.app',
+    githubUrl: 'https://github.com/snehakalluru/Portfolio'
+  },
+  {
+    title: 'TaskFlow',
+    type: 'Task management app',
+    liveUrl: 'https://snehakalluru.github.io/TaskFlow/',
+    githubUrl: 'https://github.com/snehakalluru/TaskFlow'
+  },
+  {
+    title: 'TaskFlowX',
+    type: 'Productivity dashboard',
+    liveUrl: 'https://task-flow-x.vercel.app',
+    githubUrl: 'https://github.com/snehakalluru/TaskFlow-X'
+  },
+  {
+    title: 'Registration Form',
+    type: 'ES6 form validation',
+    liveUrl: 'https://snehakalluru.github.io/registration-form-es6/',
+    githubUrl: 'https://github.com/snehakalluru/registration-form-es6'
+  }
+]
+
 const themes = {
   violet: { glow: 'from-violet-500/30 via-indigo-500/10 to-transparent', solid: 'bg-violet-400', soft: 'bg-violet-400/15 text-violet-200', line: 'from-violet-400 to-indigo-400' },
   cyan: { glow: 'from-cyan-500/30 via-blue-500/10 to-transparent', solid: 'bg-cyan-400', soft: 'bg-cyan-400/15 text-cyan-200', line: 'from-cyan-400 to-blue-400' },
@@ -185,6 +224,89 @@ function ProjectCard({ project, index }) {
   )
 }
 
+function MiniProjectsBook() {
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.16 }}
+      transition={{ duration: 0.55 }}
+      className="premium-card group overflow-hidden p-5 sm:p-8"
+    >
+      <div className="grid items-center gap-8 lg:grid-cols-[.8fr_1.2fr]">
+        <a
+          href="https://github.com/snehakalluru?tab=repositories"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="relative mx-auto block w-full max-w-[360px] rounded-2xl focus:outline-none focus:ring-2 focus:ring-cyan-300/60"
+          aria-label="Go to my mini projects on GitHub"
+        >
+          <div className="absolute -inset-8 rounded-full bg-gradient-to-br from-emerald-500/20 via-cyan-500/10 to-transparent blur-3xl opacity-70 transition group-hover:opacity-100" />
+          <div className="relative min-h-[320px] rounded-r-2xl border border-white/10 bg-gradient-to-br from-emerald-500/20 via-slate-900 to-cyan-500/10 p-6 shadow-2xl transition duration-500 group-hover:-translate-y-2 group-hover:rotate-[-1deg]">
+            <div className="absolute inset-y-0 left-0 w-7 rounded-l-xl border-r border-white/10 bg-black/30" />
+            <div className="ml-8 flex h-full min-h-[268px] flex-col justify-between rounded-xl border border-white/[0.08] bg-black/20 p-5">
+              <div>
+                <span className="inline-flex rounded-full bg-emerald-400/15 px-3 py-1 text-xs font-medium text-emerald-200">Mini projects</span>
+                <h3 className="mt-5 font-grotesk text-4xl font-bold tracking-tight text-white">My Mini Projects</h3>
+              </div>
+              <div>
+                <p className="text-sm uppercase tracking-[0.18em] text-slate-500">Go to my mini projects</p>
+                <div className="mt-4 h-1.5 rounded-full bg-gradient-to-r from-emerald-300 via-cyan-300 to-violet-300" />
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <div>
+          <div className="mb-5 flex flex-wrap items-center gap-3">
+            <span className="rounded-full bg-emerald-400/15 px-3 py-1 text-xs font-medium text-emerald-200">Project book</span>
+            <span className="text-xs uppercase tracking-[0.18em] text-slate-500">Small builds and practice apps</span>
+          </div>
+          <h3 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">Go to my mini projects.</h3>
+          <p className="mt-4 leading-7 text-slate-300">
+            A separate shelf for focused website builds, UI practice and task-flow experiments from my GitHub repositories.
+          </p>
+
+          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            {miniProjects.map(project => (
+              <div
+                key={project.title}
+                className="group/link rounded-xl border border-white/[0.08] bg-white/[0.035] p-4 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/30 hover:bg-white/[0.07]"
+              >
+                <span className="block text-sm font-semibold text-white">{project.title}</span>
+                <span className="mt-1 block text-xs leading-5 text-slate-400">{project.type}</span>
+                <span className="mt-4 flex flex-wrap gap-2">
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-400/15 px-3 py-1.5 text-xs font-semibold text-cyan-100 transition hover:bg-cyan-400/25"
+                  >
+                    Live preview <span aria-hidden="true">↗</span>
+                  </a>
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs font-semibold text-slate-300 transition hover:border-white/20 hover:bg-white/[0.06]"
+                  >
+                    <TechLogo name="GitHub" /> GitHub
+                  </a>
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <a href="https://github.com/snehakalluru?tab=repositories" target="_blank" rel="noopener noreferrer" className="button-primary">Open project book <span aria-hidden="true">↗</span></a>
+            <span className="text-xs text-slate-500">6 mini projects collected</span>
+          </div>
+        </div>
+      </div>
+    </motion.article>
+  )
+}
+
 export default function Projects() {
   return (
     <section id="projects" className="relative mx-auto max-w-6xl scroll-mt-24 px-6 py-20">
@@ -196,6 +318,7 @@ export default function Projects() {
       </div>
       <div className="space-y-8">
         {projects.map((project, index) => <ProjectCard key={project.title} project={project} index={index} />)}
+        <MiniProjectsBook />
       </div>
     </section>
   )
